@@ -1,5 +1,5 @@
 ## External Requirements
-Download the current copy of [zap2xml.sh](http://zap2xml.awardspace.info/)
+Download the current copy of [zap2xml.pl](http://zap2xml.awardspace.info/)
 
 
 ## Installation
