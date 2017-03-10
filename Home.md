@@ -1,6 +1,7 @@
 ## External Requirements
-Download the current copy of [zap2xml.pl](http://zap2xml.awardspace.info/)
-
+Download the current copy of [zap2xml.pl](http://zap2xml.awardspace.info/)<br>
+Follow section **zap2xml zap2it.com setup** at [http://zap2xml.awardspace.info](http://zap2xml.awardspace.info/) <br>
+to Register and manage the favorite channels that are collected into the xmltv.xml file
 
 ## Installation
 
