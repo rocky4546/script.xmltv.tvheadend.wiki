@@ -34,10 +34,13 @@ You now have your EPG filled with info which you can link to channels.</p>
 <p>WHAT IT WILL DO: The update will change the genres to what tvheadend expects.  This allows the tvguide to have colors based on genre instead of mostly grey.  It also adds the season/episode to the sub-title and adds the original genre, the original date aired and the season/episode to the top of the description.</p>
 
 1. Install the repository file in the xmltv folder into your xmltv folder containing the zap2xml.pl file
-2. Create a cronjob to create the daily xmltv.xml file by typing the following command
-   <code>crontab -e</code>
-   This will bring up the crontab file in edit mode using he vi editor.  You will need to use vi command to add the following line to the end of the file.
-   <code></code>
+1. Make sure the files are executable by <code>chmod 770 *</code> from inside the xmltv folder
+1. Create a cronjob to create the daily xmltv.xml file by typing the following command<br>
+   <code>crontab -e</code><br>
+   This will bring up the crontab file in edit mode using he vi editor.  You will need to use vi command to add the following line to the end of the file.<br>
+   <code>mm hh * * * /home/[user]/xmltv/zap2xml.sh >/dev/null 2>&1</code><br>
+   Fill in the mm, hh and user with a time between 3 and 5 am.  For 4:27am use "27 4 * * * ..."
+1. List your changes to the crontab by the command: <code>crontab -l</code>
 
 ## Using Icons with xmltv.xml
 <p>First, you can use the xmltv.xml to download the icons, but I highly recommend finding good ones on the internet. The icons auto retrieved are fuzzy at best and when they are listed in the xmltv.xml, tvheadend will force their use. Just fill out the Configuration -> Channel / EPG -> Channels (icon column).</p>
