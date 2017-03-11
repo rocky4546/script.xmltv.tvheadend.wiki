@@ -16,6 +16,9 @@ to Register and manage the favorite channels that are collected into the xmltv.x
     <code>sudo su - hts</code><br>
     <code>ln -s /home/[user]/xmltv .xmltv</code><br>
     This should create a .xmltv folder in /home/hts pointing to where your xmltv.xml file is being generated.
+1. In TVHeadend website, go to Configuration -> Channel / EPG -> EPG Grabber Modules<br>
+A list will appear. Go through it and make sure nothing is checked on the left side (just a round dot should be present instead of a round dot with a check inside)
+Look for "Internal: XMLTV: tv_grab_file reads ..." and enable that. That line should now have a check on the left
 1. In TVHeadend website, go to Configuration -> Channel / EPG -> EPG Grabber
 1. I have the settings check "Update Channel Number". Periodically save ... = 0. Cron multiline: I have the following<br>
     <code>0 5 * * *</code><br>
