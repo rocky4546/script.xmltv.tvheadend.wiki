@@ -7,6 +7,7 @@ to Register and manage the favorite channels that are collected into the xmltv.x
 ## Installation
 ### Setup of zap2xml.pl and tvheadend
 1. Grap the zap2xml.pl file from the URL above and place in ~/xmltv/
+1. Make sure the file is executable using the command: <code>chmod 775 zap2xml.pl</code>
 1. Use attached .zap2xmlrc file. Set email/password and username and place in home folder ~
 1. Test initial setup and create an xmltv_default.xml file by running the command<br>
     <code>./zap2xml.pl -D -S 3</code><br>
