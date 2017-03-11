@@ -1,4 +1,4 @@
-# Welcome to the script.xmltv.tvheadend wiki!
+# How to Setup XMLTV for TVHeadEnd
 ## External Requirements
 Download the current copy of [zap2xml.pl](http://zap2xml.awardspace.info/)<br>
 Follow section **zap2xml zap2it.com setup** at [http://zap2xml.awardspace.info](http://zap2xml.awardspace.info/) <br>
