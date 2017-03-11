@@ -1,37 +1,44 @@
+# Welcome to the script.xmltv.tvheadend wiki!
 ## External Requirements
 Download the current copy of [zap2xml.pl](http://zap2xml.awardspace.info/)<br>
 Follow section **zap2xml zap2it.com setup** at [http://zap2xml.awardspace.info](http://zap2xml.awardspace.info/) <br>
 to Register and manage the favorite channels that are collected into the xmltv.xml file
 
 ## Installation
+### Setup of zap2xml.pl and tvheadend
+1. Grap the zap2xml.pl file from the URL above and place in ~/xmltv/
+1. Use attached .zap2xmlrc file. Set email/password and username and place in home folder ~
+1. Test initial setup and create an xmltv_default.xml file by running the command<br>
+    <code>./zap2xml.pl -D -S 3</code><br>
+    rename resulting xmltv_default.xml to xmltv.xml
+1. Now the key to making it all work... softlink the xmltv folder to where tvheadend is installed. For me it is installed in /home/hts (where the .hts folder is located.) To make the softlink type <br>
+    <code>sudo su - hts</code><br>
+    <code>ln -s /home/[user]/xmltv .xmltv</code><br>
+    This should create a .xmltv folder in /home/hts pointing to where your xmltv.xml file is being generated.
+1. In TVHeadend website, go to Configuration -> Channel / EPG -> EPG Grabber
+1. I have the settings check "Update Channel Number". Periodically save ... = 0. Cron multiline: I have the following<br>
+    <code>0 5 * * *</code><br>
+    <code>0 8 * * *</code><br>
+    <code>0 12 * * *</code>
+<p>My xmltv.xml file is generated between 3-5am every day.  The above setting will pull in the same xmltv.xml file at 5am, 8am and 12 noon every day.  The reason for multiple pulls is the tvheadend and kodi ingest process may not totally update all entries on the first ingest.  I have not found an issue ingesting the same xmltv.xml file multiple times.
+BEFORE you click save, click on the 3 ^ in the bottom right corner. It brings up the tvheadend console window. Now click Save. If it works, you should see something like</p>
+<code>xmltv: /usr/bin/tv_grab_file: channels tot= 55 new= 0 mod= 0</code><br>
+<code>xmltv: /usr/bin/tv_grab_file: brands tot= 0 new= 0 mod= 0</code><br>
+<code>xmltv: /usr/bin/tv_grab_file: seasons tot=22195 new=22195 mod=22195</code><br>
+<code>xmltv: /usr/bin/tv_grab_file: episodes tot=22975 new= 9363 mod=17387</code><br>
+<code>xmltv: /usr/bin/tv_grab_file: broadcasts tot=22975 new= 425 mod= 425</code>
+<p>SUCCESS!
+You now have your EPG filled with info which you can link to channels.</p>
 
+### Setup to update xmltv.xml
+<p>WHAT IT WILL DO: The update will change the genres to what tvheadend expects.  This allows the tvguide to have colors based on genre instead of mostly grey.  It also adds the season/episode to the sub-title and adds the original genre, the original date aired and the season/episode to the top of the description.</p>
 
+## Using Icons with xmltv.xml
+<p>First, you can use the xmltv.xml to download the icons, but I highly recommend finding good ones on the internet. The icons auto retrieved are fuzzy at best and when they are listed in the xmltv.xml, tvheadend will force their use. Just fill out the Configuration -> Channel / EPG -> Channels (icon column).</p>
+<code>EX: "file:///home/[user]/xmltv/icons/4.1.png"</code> 
 
-Welcome to the script.xmltv.tvheadend wiki!
-1) Grap the zap2xml.pl file from the URL above and place in ~/xmltv/
-2) Use attached .zap2xmlrc file. Set email/password and username and place in home folder ~
-3) create an xmltv_default.xml file by running the command
- ./zap2xml.pl -D -S 3
- rename resulting xmltv_default.xml to xmltv.xml
-4) Now the key to making it all work... softlink the xmltv folder to where tvheadend is installed. For me it is installed in /home/hts (where the .hts folder is located.) To make the softlink type
- sudo su - hts
- ln -s /home/<user>/xmltv .xmltv
- This should create a .xmltv folder in /home/hts pointing to where your xmltv.xml file is being generated.
-5) In TVHeadend website, goto Configuration -> Channel / EPG -> EPG Grabber
-6) I have the settings check "Update Channel Number". Periodically save ... = 0. Cron multiline: I have the following
-0 5 * * *
-0 8 * * *
-0 12 * * *
-Which pulls in the xmltv.xml file at 5am, 8am and 12 noon every day
-BEFORE you click save, click on the 3 ^ in the bottom right corner. It brings up the tvheadend console window. Now click Save. If it works, you should see something like
-xmltv: /usr/bin/tv_grab_file: channels tot= 55 new= 0 mod= 0
-xmltv: /usr/bin/tv_grab_file: brands tot= 0 new= 0 mod= 0
-xmltv: /usr/bin/tv_grab_file: seasons tot=22195 new=22195 mod=22195
-xmltv: /usr/bin/tv_grab_file: episodes tot=22975 new= 9363 mod=17387
-xmltv: /usr/bin/tv_grab_file: broadcasts tot=22975 new= 425 mod= 425
-SUCCESS!
-You now have your EPG filled with info which you can link to channels.
-
-Additional info. First, you can use the xmltv.xml to download the icons, but I highly recommend finding good ones on the internet. The icons auto retrieved are fuzzy at best and if they are listed in the xmltv.xml, tvheadend will force their use. Just fill out the Configuration -> Channel / EPG -> Channels (icon column).
-EX: "file:///home/<user>/xmltv/icons/4.1.png" 
-Also, my perl script I wrap around the zap2xml.pl will add more info to the description and sub-title, and map the genre to support Kodi/TVHeadend which causes pretty colors based on tv show type all over your guide based using what those apps expect.
+## Be Nice To zap2it.com Settings
+<p>The methods above use parameters and arguments that reduce the load to zap2it.com allowing all of us to use the service without impacting the server.</p>
+1. Only grap the xmltv.xml once a day from zap2it.com
+1. In the .zap2xmlrc, we set nsdays=0 (don't remove any cache days from the end) and ncsdays=2 (only remove 2 cache days from the front). This means that out of the 14 days guide that are cached, only 2 days are refreshed, so the other 12 days are reused and the server will not be contacted. 
+1. On the command line, there is a "-S 3" This option causes the script to request information from the server at 3 second intervals. Without this option, the server is hammered at 100-200 requests per minute. Being nice helps everyone. ;)
