@@ -5,6 +5,8 @@ Follow section **zap2xml zap2it.com setup** at [http://zap2xml.awardspace.info](
 to Register and manage the favorite channels that are collected into the xmltv.xml file
 
 ## Installation
+The installation instructions are for TVHeadend 4.1.*.  The GUI is different on 4.0.*, but is available.  You may need to hunt to find the items since they have been moved.
+
 ### Setup of zap2xml.pl and tvheadend
 1. Grap the zap2xml.pl file from the URL above and place in ~/xmltv/
 1. Make sure the file is executable using the command: <code>chmod 775 zap2xml.pl</code>
