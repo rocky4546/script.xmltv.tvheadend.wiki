@@ -1,8 +1,14 @@
 # How to Setup XMLTV for TVHeadEnd
 ## External Requirements
+### zap2xml.pl
 Download the current copy of [zap2xml.pl](http://zap2xml.awardspace.info/)<br>
 Follow section **zap2xml zap2it.com setup** at [http://zap2xml.awardspace.info](http://zap2xml.awardspace.info/) <br>
 to Register and manage the favorite channels that are collected into the xmltv.xml file
+
+### xmltv-util package
+On linux, run command "apt list | grep xmltv
+Confirm xmltv-util says "[installed,automatic]".  If not, install the package.
+The command "tv_find_grabbers" will list all the grabbers available on the system
 
 ## Installation
 The installation instructions are for TVHeadend 4.1.*.  The GUI is different on 4.0.*, but is available.  You may need to hunt to find the items since they have been moved.
@@ -18,6 +24,7 @@ The installation instructions are for TVHeadend 4.1.*.  The GUI is different on 
     <code>sudo su - hts</code><br>
     <code>ln -s /home/[user]/xmltv .xmltv</code><br>
     This should create a .xmltv folder in /home/hts pointing to where your xmltv.xml file is being generated.
+1. Install tv_grab_file from this repository (go to usr/bin) to /usr/bin as root.  Change permissions to 755 (chmod 755 tv_grab_file)
 1. In TVHeadend website, go to Configuration -> Channel / EPG -> EPG Grabber Modules<br>
 A list will appear. Go through it and make sure nothing is checked on the left side (just a round dot should be present instead of a round dot with a check inside)
 Look for "Internal: XMLTV: tv_grab_file reads ..." and enable that. That line should now have a check on the left
