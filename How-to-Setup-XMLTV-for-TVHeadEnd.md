@@ -10,7 +10,7 @@ Confirm xmltv-util says "[installed,automatic]".  If not, install the package.
 The command "tv_find_grabbers" will list all the grabbers available on the system
 
 ## Installation
-The installation instructions are for TVHeadend 4.1.*.  The GUI is different on 4.0.*, but is available.  You may need to hunt to find the items since they have been moved.
+The installation instructions are for TVHeadend 4.1.  _The GUI is different on 4.0_, but is available.  You may need to hunt to find the items since they have been moved.
 
 ### Setup of zap2xml.pl and tvheadend
 1. Grap the zap2xml.pl file from the URL above and place in ~/xmltv/
