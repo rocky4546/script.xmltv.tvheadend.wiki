@@ -5,7 +5,7 @@ Follow section **zap2xml zap2it.com setup** at [http://zap2xml.awardspace.info](
 to Register and manage the favorite channels that are collected into the xmltv.xml file
 
 ### xmltv-util package
-On linux, run command "apt list | grep xmltv
+On linux, run command "apt list | grep xmltv". 
 Confirm xmltv-util says "[installed,automatic]".  If not, install the package.
 The command "tv_find_grabbers" will list all the grabbers available on the system
 
