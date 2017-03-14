@@ -24,7 +24,7 @@ The installation instructions are for TVHeadend 4.1.  _The GUI is different on 4
     <code>sudo su - hts</code><br>
     <code>ln -s /home/[user]/xmltv .xmltv</code><br>
     This should create a .xmltv folder in /home/hts pointing to where your xmltv.xml file is being generated.
-1. Install tv_grab_file from this repository (go to usr/bin) to /usr/bin as root.  Change permissions to 755 (chmod 755 tv_grab_file)
+1. Install tv_grab_file from this repository (go to usr/bin) to /usr/bin as root.  Change permissions to 755 (chmod 755 tv_grab_file).  I recommend rebooting at this point.
 1. In TVHeadend website, go to Configuration -> Channel / EPG -> EPG Grabber Modules<br>
 A list will appear. Go through it and make sure nothing is checked on the left side (just a round dot should be present instead of a round dot with a check inside)
 Look for "Internal: XMLTV: tv_grab_file reads ..." and enable that. That line should now have a check on the left
