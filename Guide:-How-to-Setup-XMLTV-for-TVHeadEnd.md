@@ -16,7 +16,7 @@ The installation instructions are for TVHeadend 4.1.  _The GUI is different on 4
 ### Setup of zap2xml.pl and tvheadend
 1. Grap the zap2xml.pl file from the URL above and place in ~/xmltv/
 1. Make sure the file is executable using the command: <code>chmod 775 zap2xml.pl</code>
-1. Use attached .zap2xmlrc file. Set email/password and username and place in home folder ~
+1. Use the x.zap2xmlrc file in the code area. Change the filename to .zap2xmlrc and set email/password and username and place in home folder ~
 1. Test initial setup and create an xmltv_default.xml file by running the command<br>
     <code>./zap2xml.pl -D -S 3</code><br>
     rename resulting xmltv_default.xml to xmltv.xml
@@ -24,7 +24,7 @@ The installation instructions are for TVHeadend 4.1.  _The GUI is different on 4
     <code>sudo su - hts</code><br>
     <code>ln -s /home/[user]/xmltv .xmltv</code><br>
     This should create a .xmltv folder in /home/hts pointing to where your xmltv.xml file is being generated.
-1. Install tv_grab_file from this repository (go to usr/bin) to /usr/bin as root.  Change permissions to 755 (chmod 755 tv_grab_file).  I recommend rebooting at this point.
+1. Install tv_grab_file from the code area (go to usr/bin) to /usr/bin as root.  Change permissions to 755 (chmod 755 tv_grab_file).  I recommend rebooting at this point.
 1. In TVHeadend website, go to Configuration -> Channel / EPG -> EPG Grabber Modules<br>
 A list will appear. Go through it and make sure nothing is checked on the left side (just a round dot should be present instead of a round dot with a check inside)
 Look for "Internal: XMLTV: tv_grab_file reads ..." and enable that. That line should now have a check on the left
@@ -46,7 +46,7 @@ You now have your EPG filled with info which you can link to channels.</p>
 ### Setup to update xmltv.xml
 <p>WHAT IT WILL DO: The update will change the genres to what tvheadend expects.  This allows the tvguide to have colors based on genre instead of mostly grey.  It also adds the season/episode to the sub-title and adds the original genre, the original date aired and the season/episode to the top of the description.</p>
 
-1. Install the repository file in the xmltv folder into your xmltv folder containing the zap2xml.pl file
+1. Install from the code area the two files in the xmltv folder into your xmltv folder containing the zap2xml.pl file
 1. Make sure the files are executable by <code>chmod 775 *</code> from inside the xmltv folder
 1. Create a cronjob to create the daily xmltv.xml file by typing the following command<br>
    <code>crontab -e</code><br>
@@ -54,6 +54,7 @@ You now have your EPG filled with info which you can link to channels.</p>
    <code>mm hh * * * /home/[user]/xmltv/zap2xml.sh >/dev/null 2>&1</code><br>
    Fill in the mm, hh and user with a time between 3 and 5 am.  For 4:27am use "27 4 * * * ..."
 1. List your changes to the crontab by the command: <code>crontab -l</code>
+1. After running zap2xml.sh, a log file is generated in ~/.kodi/temp/zap2xml.log  It will contain information at the end of the file which will indicate if it was successful.
 
 ## Using Icons with xmltv.xml
 <p>First, you can use the xmltv.xml to download the icons, but I highly recommend finding good ones on the internet. The icons auto retrieved are fuzzy at best and when they are listed in the xmltv.xml, tvheadend will force their use. Just fill out the Configuration -> Channel / EPG -> Channels (icon column).</p>
