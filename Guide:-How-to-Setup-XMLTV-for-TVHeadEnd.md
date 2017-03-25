@@ -62,6 +62,7 @@ You now have your EPG filled with info which you can link to channels.</p>
 
 ## Be Nice To zap2it.com Settings
 <p>The methods above use parameters and arguments that reduce the load to zap2it.com allowing all of us to use the service without impacting the server.</p>
+
 1. Only grap the xmltv.xml once a day from zap2it.com
 1. In the .zap2xmlrc, we set nsdays=0 (don't remove any cache days from the end) and ncsdays=2 (only remove 2 cache days from the front). This means that out of the 14 days guide that are cached, only 2 days are refreshed, so the other 12 days are reused and the server will not be contacted. 
 1. On the command line, there is a "-S 3" This option causes the script to request information from the server at 3 second intervals. Without this option, the server is hammered at 100-200 requests per minute. Being nice helps everyone. ;)
