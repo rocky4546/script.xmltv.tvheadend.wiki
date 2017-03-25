@@ -10,6 +10,12 @@ On linux, run command "apt list | grep xmltv".
 Confirm xmltv-util says "[installed,automatic]".  If not, install the package.
 The command "tv_find_grabbers" will list all the grabbers available on the system
 
+## How to manually update the EPG
+### Manually Generate xmltv.xml
+TBD
+### Manually Re-import xmltv.xml into TVHeadend
+TBD
+
 ## Installation
 The installation instructions are for TVHeadend 4.1.  _The GUI is different on 4.0_, but is available.  You may need to hunt to find the items since they have been moved.
 
