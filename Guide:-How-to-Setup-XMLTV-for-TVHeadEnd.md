@@ -34,8 +34,8 @@ TBD
 ### Manually Re-import xmltv.xml into TVHeadend
 TBD
 
-## Installation
-The installation instructions are for TVHeadend 4.1.  _The GUI is different on 4.0_, but is available.  You may need to hunt to find the items since they have been moved.
+## Manual Installation
+This is the manual instructions that can be accomplished instead of using the install.sh script. The installation instructions are for TVHeadend 4.1.  _The GUI is different on 4.0_, but is available.  You may need to hunt to find the items since they have been moved.
 
 ### Setup of zap2xml.pl and tvheadend
 1. Grap the zap2xml.pl file from the URL above and place in ~/xmltv/
