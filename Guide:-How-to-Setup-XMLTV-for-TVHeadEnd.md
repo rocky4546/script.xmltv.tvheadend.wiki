@@ -10,6 +10,27 @@ On linux, run command "apt list | grep xmltv".
 Confirm xmltv-util says "[installed,automatic]".  If not, install the package.
 The command "tv_find_grabbers" will list all the grabbers available on the system
 
+## Automated Installation
+This automated installer will review and validate your system and let you know if there is something not right.  It can be executed over and over until all issues are resolved and the software is deployed.  At the end, there are manual steps that are still needed inside of TVHeadend website, but as much as possible has been automated.
+1. Download the latest [release](/rocky4546/script.xmltv.tvheadend/releases)
+1. Unzip the release into a folder
+1. Run the command ./install.sh as yourself (it uses sudo to perform root-based commands)
+1. The it will either complete successfully or fail with an "ERROR: ..."
+1. Correct the error and run install.sh again.
+1. Once installed, go to the section [How to Manually Update the EPG](#how-to-manually-update-the-epg)
+<p>
+The final configuration is
+
+* 14 days of a guide will be obtained
+* Only the next 2 days are updated each day to support being nice to zap2it.com
+* Time delays between HTTP requests to zap2it.com are in place to support being nice to zap2it.com
+* Cronjob is enabled to run once each morning to grab the data from zap2it.com
+* TVHeadend EPG Content Type is populated for all TV Shows except those whose genre is Series only or Unknown/None
+* TVHeadend is updated independently at some point after the cronjob executes
+
+
+
+
 ## How to manually update the EPG
 ### Manually Generate xmltv.xml
 TBD
